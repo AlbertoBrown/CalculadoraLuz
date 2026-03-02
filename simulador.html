@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador - Tarifa de Luz</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="simulador.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="index.html" class="back-btn">← Volver</a>
+            <h1>⚡ Simulador de Factura</h1>
+            <p>Calcula tu factura de electricidad</p>
+        </div>
+
+        <div class="simulador-panel">
+            <div class="form-section">
+                <h2>Ingresa tus datos de consumo</h2>
+
+                <form id="simuladorForm">
+                    <fieldset class="form-fieldset">
+                        <legend>Potencia Contratada</legend>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="potenciaP1">Potencia P1 (kW) *</label>
+                                <input 
+                                    type="number" 
+                                    id="potenciaP1" 
+                                    name="potenciaP1"
+                                    placeholder="Ej: 3.45"
+                                    min="0"
+                                    step="0.01"
+                                    value="3.45"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="potenciaP2">Potencia P2 (kW) *</label>
+                                <input 
+                                    type="number" 
+                                    id="potenciaP2" 
+                                    name="potenciaP2"
+                                    placeholder="Ej: 0.7"
+                                    min="0"
+                                    step="0.01"
+                                    value="0.7"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="precioKwDiaP1">Precio €/kW/día P1 *</label>
+                                <input 
+                                    type="number" 
+                                    id="precioKwDiaP1" 
+                                    name="precioKwDiaP1"
+                                    placeholder="Ej: 0.081"
+                                    min="0"
+                                    step="0.0001"
+                                    value="0.0819"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="precioKwDiaP2">Precio €/kW/día P2 *</label>
+                                <input 
+                                    type="number" 
+                                    id="precioKwDiaP2" 
+                                    name="precioKwDiaP2"
+                                    placeholder="Ej: 0.081"
+                                    min="0"
+                                    step="0.0001"
+                                    value="0.0819"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="diasFacturacion">Días de facturación *</label>
+                                <input 
+                                    type="number" 
+                                    id="diasFacturacion" 
+                                    name="diasFacturacion"
+                                    placeholder="Ej: 31"
+                                    min="1"
+                                    max="31"
+                                    value="31"
+                                    required
+                                >
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="form-fieldset">
+                        <legend>Consumo de Energía</legend>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="consumoP1">Consumo P1 (kWh) *</label>
+                                <input 
+                                    type="number" 
+                                    id="consumoP1" 
+                                    name="consumoP1"
+                                    placeholder="Ej: 623"
+                                    min="0"
+                                    step="1"
+                                    value="623"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="precioKwhP1">Precio €/kWh P1 *</label>
+                                <input 
+                                    type="number" 
+                                    id="precioKwhP1" 
+                                    name="precioKwhP1"
+                                    placeholder="Ej: 0.1199"
+                                    min="0"
+                                    step="0.0001"
+                                    value="0.1199"
+                                    required
+                                >
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="form-fieldset">
+                        <legend>Servicios Adicionales</legend>
+
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input 
+                                    type="checkbox" 
+                                    id="tieneServicios" 
+                                    name="tieneServicios"
+                                >
+                                ¿Tiene servicios adicionales?
+                            </label>
+                        </div>
+
+                        <div id="serviciosDetalles" style="display: none;">
+                            <div class="form-group">
+                                <label for="importeServicios">Importe de servicios (€)</label>
+                                <input 
+                                    type="number" 
+                                    id="importeServicios" 
+                                    name="importeServicios"
+                                    placeholder="0.00"
+                                    min="0"
+                                    step="0.01"
+                                    value="0"
+                                >
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="form-fieldset">
+                        <legend>Otros Conceptos</legend>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bonoSocial">Bono Social (€)</label>
+                                <input 
+                                    type="number" 
+                                    id="bonoSocial" 
+                                    name="bonoSocial"
+                                    placeholder="0.00"
+                                    min="0"
+                                    step="0.01"
+                                    value="0"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="equiposMedida">Equipos de Medida (€)</label>
+                                <input 
+                                    type="number" 
+                                    id="equiposMedida" 
+                                    name="equiposMedida"
+                                    placeholder="0.00"
+                                    min="0"
+                                    step="0.01"
+                                    value="0"
+                                >
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <button type="submit" class="btn-calcular">Generar Factura</button>
+                </form>
+            </div>
+
+            <div id="facturaSection" class="factura-section" style="display: none;">
+                <div class="factura-container">
+                    <h2>Desglose de tu Factura</h2>
+
+                    <!-- TÉRMINO FIJO -->
+                    <div class="factura-seccion">
+                        <div class="seccion-titulo">
+                            <span class="icono">⚡</span>
+                            <span class="titulo">Término Fijo</span>
+                        </div>
+
+                        <div class="factura-tabla">
+                            <div class="tabla-fila encabezado">
+                                <div class="col-concepto">Concepto</div>
+                                <div class="col-calculo">Cálculo</div>
+                                <div class="col-importe">Importe</div>
+                            </div>
+
+                            <div class="tabla-fila">
+                                <div class="col-concepto">Período 1</div>
+                                <div class="col-calculo" id="calculoP1"></div>
+                                <div class="col-importe" id="importeP1"></div>
+                            </div>
+
+                            <div class="tabla-fila">
+                                <div class="col-concepto">Período 2</div>
+                                <div class="col-calculo" id="calculoP2"></div>
+                                <div class="col-importe" id="importeP2"></div>
+                            </div>
+
+                            <div class="tabla-fila subtotal">
+                                <div class="col-concepto">Subtotal Término Fijo</div>
+                                <div class="col-calculo"></div>
+                                <div class="col-importe" id="subtotalTerminoFijo"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ENERGÍA -->
+                    <div class="factura-seccion">
+                        <div class="seccion-titulo">
+                            <span class="icono">💡</span>
+                            <span class="titulo">Energía</span>
+                        </div>
+
+                        <div class="factura-tabla">
+                            <div class="tabla-fila encabezado">
+                                <div class="col-concepto">Concepto</div>
+                                <div class="col-calculo">Cálculo</div>
+                                <div class="col-importe">Importe</div>
+                            </div>
+
+                            <div class="tabla-fila">
+                                <div class="col-concepto">Consumo (P1)</div>
+                                <div class="col-calculo" id="calculoConsumo"></div>
+                                <div class="col-importe" id="importeConsumo"></div>
+                            </div>
+
+                            <div class="tabla-fila subtotal">
+                                <div class="col-concepto">Subtotal Energía</div>
+                                <div class="col-calculo"></div>
+                                <div class="col-importe" id="subtotalEnergia"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SERVICIOS -->
+                    <div id="serviciosSeccion" class="factura-seccion" style="display: none;">
+                        <div class="seccion-titulo">
+                            <span class="icono">🔧</span>
+                            <span class="titulo">Servicios Adicionales</span>
+                        </div>
+
+                        <div class="factura-tabla">
+                            <div class="tabla-fila encabezado">
+                                <div class="col-concepto">Concepto</div>
+                                <div class="col-calculo">Cálculo</div>
+                                <div class="col-importe">Importe</div>
+                            </div>
+
+                            <div class="tabla-fila">
+                                <div class="col-concepto">Servicios</div>
+                                <div class="col-calculo">—</div>
+                                <div class="col-importe" id="importeServ"></div>
+                            </div>
+
+                            <div class="tabla-fila subtotal">
+                                <div class="col-concepto">Subtotal Servicios</div>
+                                <div class="col-calculo"></div>
+                                <div class="col-importe" id="subtotalServicios"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OTROS CONCEPTOS -->
+                    <div class="factura-seccion">
+                        <div class="seccion-titulo">
+                            <span class="icono">📋</span>
+                            <span class="titulo">Otros Conceptos</span>
+                        </div>
+
+                        <div class="factura-tabla">
+                            <div class="tabla-fila encabezado">
+                                <div class="col-concepto">Concepto</div>
+                                <div class="col-calculo">Cálculo</div>
+                                <div class="col-importe">Importe</div>
+                            </div>
+
+                            <div id="bonoSocialFila" class="tabla-fila" style="display: none;">
+                                <div class="col-concepto">Bono Social</div>
+                                <div class="col-calculo">—</div>
+                                <div class="col-importe" id="importeBonoFila"></div>
+                            </div>
+
+                            <div id="equiposMedidaFila" class="tabla-fila" style="display: none;">
+                                <div class="col-concepto">Equipos de Medida</div>
+                                <div class="col-calculo">—</div>
+                                <div class="col-importe" id="importeEquiposFila"></div>
+                            </div>
+
+                            <div class="tabla-fila subtotal">
+                                <div class="col-concepto">Subtotal Otros Conceptos</div>
+                                <div class="col-calculo"></div>
+                                <div class="col-importe" id="subtotalOtros"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BASE IMPONIBLE -->
+                    <div class="factura-seccion">
+                        <div class="tabla-fila base-imponible">
+                            <div class="col-concepto">BASE IMPONIBLE</div>
+                            <div class="col-calculo"></div>
+                            <div class="col-importe" id="baseImponible"></div>
+                        </div>
+                    </div>
+
+                    <!-- IMPUESTOS -->
+                    <div class="factura-seccion">
+                        <div class="seccion-titulo">
+                            <span class="icono">📊</span>
+                            <span class="titulo">Impuestos</span>
+                        </div>
+
+                        <div class="factura-tabla">
+                            <div class="tabla-fila encabezado">
+                                <div class="col-concepto">Concepto</div>
+                                <div class="col-calculo">Cálculo</div>
+                                <div class="col-importe">Importe</div>
+                            </div>
+
+                            <div class="tabla-fila">
+                                <div class="col-concepto">Impuesto Eléctrico</div>
+                                <div class="col-calculo" id="calculoImpuestoE"></div>
+                                <div class="col-importe" id="importeImpuestoE"></div>
+                            </div>
+
+                            <div class="tabla-fila">
+                                <div class="col-concepto">IVA (21%)</div>
+                                <div class="col-calculo" id="calculoIVA"></div>
+                                <div class="col-importe" id="importeIVA"></div>
+                            </div>
+
+                            <div class="tabla-fila subtotal">
+                                <div class="col-concepto">Subtotal Impuestos</div>
+                                <div class="col-calculo"></div>
+                                <div class="col-importe" id="subtotalImpuestos"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TOTAL FACTURA -->
+                    <div class="factura-seccion total-factura">
+                        <div class="tabla-fila total">
+                            <div class="col-concepto">TOTAL FACTURA</div>
+                            <div class="col-calculo"></div>
+                            <div class="col-importe" id="totalFactura"></div>
+                        </div>
+                    </div>
+
+                    <div class="factura-acciones">
+                        <button class="btn-nueva-factura" onclick="location.reload()">Nueva Simulación</button>
+                        <button class="btn-ahorros" onclick="irACalculadorAhorros()">Calcular Ahorro</button>
+                        <button class="btn-comparador" onclick="window.location.href='comparador.html'">Ir al Comparador</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="simulador.js"></script>
+</body>
+</html>

@@ -1,0 +1,616 @@
+/* ============================================
+   SIMULADOR - CSS OPTIMIZADO
+   Breakpoints: Desktop (>1024px), Tablet (768-1024px), Mobile (<768px)
+   ============================================ */
+
+:root {
+    --primary-dark: #0f1b3c;
+    --primary-medium: #1a2f5a;
+    --primary-light: #2a4a8f;
+    --accent-blue: #4a9eff;
+    --accent-light: #7fc3ff;
+    --text-primary: #ffffff;
+    --text-secondary: #b3bcc9;
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'Inter', sans-serif;
+    background: linear-gradient(135deg, #0f1b3c 0%, #1a2f5a 50%, #0d1a35 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--text-primary);
+    overflow-x: hidden;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(74, 158, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74, 158, 255, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ============================================
+   BOTÓN VOLVER
+   ============================================ */
+.back-btn {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: var(--accent-blue);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: opacity 0.3s ease;
+    margin-top: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.back-btn:hover {
+    color: var(--accent-light);
+    opacity: 0.8;
+}
+
+/* ============================================
+   PANEL PRINCIPAL
+   ============================================ */
+.simulador-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    padding: 24px;
+    max-width: 480px;
+    margin: 20px auto 40px;
+    position: relative;
+    z-index: 10;
+}
+
+/* ============================================
+   FORMULARIO
+   ============================================ */
+.form-section h2 {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+}
+
+.form-fieldset {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 20px 0;
+    margin-bottom: 0;
+}
+
+.form-fieldset:first-of-type {
+    border-top: none;
+    padding-top: 0;
+}
+
+.form-fieldset legend {
+    padding: 0;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+    display: block;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: inherit;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+.form-group input::placeholder,
+.form-group select::placeholder {
+    color: var(--text-secondary);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 0 3px rgba(74, 158, 255, 0.2);
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 0;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    margin: 0;
+    accent-color: var(--accent-blue);
+}
+
+.btn-calcular {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-light));
+    color: var(--primary-dark);
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 24px;
+    box-shadow: 0 10px 30px rgba(74, 158, 255, 0.3);
+}
+
+.btn-calcular:hover {
+    background: linear-gradient(135deg, var(--accent-light), var(--accent-blue));
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(74, 158, 255, 0.4);
+}
+
+.btn-calcular:active {
+    opacity: 0.8;
+}
+
+/* ============================================
+   FACTURA
+   ============================================ */
+.factura-section {
+    margin-bottom: 20px;
+}
+
+.factura-container {
+    margin-top: 32px;
+}
+
+.factura-container h2 {
+    font-size: 1.4rem;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+    text-align: center;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding-bottom: 16px;
+}
+
+.factura-seccion {
+    margin-bottom: 0;
+}
+
+.seccion-titulo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.factura-seccion:first-child .seccion-titulo {
+    border-top: none;
+    padding-top: 0;
+}
+
+.seccion-titulo .icono {
+    font-size: 1rem;
+}
+
+.seccion-titulo .titulo {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.factura-tabla {
+    border: none;
+    overflow: visible;
+    margin-bottom: 0;
+}
+
+.tabla-fila {
+    display: grid;
+    grid-template-columns: 2fr 2fr 1fr;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tabla-fila:last-child {
+    border-bottom: none;
+}
+
+.tabla-fila.encabezado {
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.tabla-fila.subtotal,
+.tabla-fila.base-imponible {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 12px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.05);
+    margin: 12px -24px 0;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.tabla-fila.total {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 16px 24px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    background: rgba(255, 255, 255, 0.08);
+    margin: 12px -24px 0;
+}
+
+.col-concepto,
+.col-calculo,
+.col-importe {
+    color: var(--text-primary);
+    padding: 0;
+}
+
+.col-concepto {
+    text-align: left;
+}
+
+.tabla-fila.encabezado .col-concepto {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.col-calculo {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.col-importe {
+    text-align: right;
+    font-weight: 500;
+}
+
+.tabla-fila.subtotal .col-importe,
+.tabla-fila.base-imponible .col-importe {
+    color: var(--text-primary);
+}
+
+.tabla-fila.total .col-importe {
+    color: var(--accent-light);
+}
+
+.total-factura {
+    margin-bottom: 20px;
+}
+
+/* ============================================
+   ACCIONES
+   ============================================ */
+.factura-acciones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 24px;
+}
+
+.btn-nueva-factura,
+.btn-ahorros,
+.btn-comparador {
+    padding: 12px 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-nueva-factura {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-light));
+    color: var(--primary-dark);
+    box-shadow: 0 10px 30px rgba(74, 158, 255, 0.3);
+}
+
+.btn-nueva-factura:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 40px rgba(74, 158, 255, 0.4);
+}
+
+.btn-ahorros {
+    background: linear-gradient(135deg, #34C759, #30B050);
+    color: white;
+    grid-column: 1 / -1;
+    box-shadow: 0 10px 30px rgba(52, 199, 89, 0.3);
+}
+
+.btn-ahorros:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 40px rgba(52, 199, 89, 0.4);
+}
+
+.btn-comparador {
+    background: transparent;
+    color: var(--accent-blue);
+    border: 1px solid rgba(74, 158, 255, 0.5);
+}
+
+.btn-comparador:hover {
+    background: rgba(74, 158, 255, 0.1);
+    border-color: var(--accent-light);
+    color: var(--accent-light);
+}
+
+/* ============================================
+   RESPONSIVE - DESKTOP (>1000px)
+   ============================================ */
+@media (min-width: 1000px) {
+    .simulador-panel {
+        max-width: 1200px;
+        padding: 40px;
+    }
+
+    .form-section h2 {
+        font-size: 2rem;
+        margin-bottom: 32px;
+    }
+
+    .form-fieldset {
+        padding: 24px 0;
+    }
+
+    .form-fieldset legend {
+        margin-bottom: 0;
+        font-size: 1.05rem;
+    }
+
+    .form-row {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 0;
+    }
+
+    .form-group label {
+        font-size: 0.8rem;
+        margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: 14px 16px;
+        font-size: 1rem;
+        border-radius: 10px;
+    }
+
+    .btn-calcular {
+        padding: 16px 32px;
+        font-size: 1.05rem;
+        margin-top: 32px;
+    }
+
+    .factura-container h2 {
+        font-size: 1.8rem;
+        margin-bottom: 32px;
+        padding-bottom: 24px;
+    }
+
+    .seccion-titulo {
+        padding-top: 20px;
+        margin-bottom: 16px;
+    }
+
+    .tabla-fila {
+        padding: 16px 0;
+        grid-template-columns: 2.5fr 2fr 1fr;
+    }
+    
+    .tabla-fila.subtotal,
+    .tabla-fila.base-imponible,
+    .tabla-fila.total {
+        margin: 16px -40px 0;
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+
+    .col-calculo {
+        font-size: 0.92rem;
+    }
+
+    .factura-acciones {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 16px;
+        margin-top: 32px;
+        padding-top: 32px;
+    }
+
+    .btn-ahorros {
+        grid-column: auto;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - TABLET (768px - 1000px)
+   ============================================ */
+@media (min-width: 768px) and (max-width: 999px) {
+    .simulador-panel {
+        max-width: 90%;
+        padding: 32px;
+    }
+
+    .form-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-section h2 {
+        font-size: 1.6rem;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE (<768px)
+   ============================================ */
+@media (max-width: 767px) {
+    .simulador-panel {
+        border-radius: 16px;
+        padding: 20px;
+        margin: 16px auto 24px;
+    }
+
+    .form-section h2 {
+        font-size: 1.3rem;
+        margin-bottom: 16px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: 10px 12px;
+    }
+
+    .btn-calcular {
+        padding: 12px;
+        margin-top: 20px;
+    }
+
+    .factura-container h2 {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+    }
+
+    .tabla-fila {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .col-calculo {
+        display: none;
+    }
+
+    .tabla-fila.encabezado {
+        display: none;
+    }
+
+    .factura-acciones {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .btn-ahorros {
+        grid-column: 1;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE PEQUEÑO (<430px)
+   ============================================ */
+@media (max-width: 430px) {
+    .simulador-panel {
+        padding: 16px;
+        margin: 12px 8px 20px;
+    }
+
+    .form-section h2 {
+        font-size: 1.2rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .form-fieldset legend {
+        font-size: 0.9rem;
+    }
+
+    .form-group label {
+        font-size: 0.8rem;
+    }
+
+    .tabla-fila.total {
+        font-size: 1rem;
+    }
+
+    .btn-nueva-factura,
+    .btn-ahorros,
+    .btn-comparador {
+        padding: 10px 14px;
+        font-size: 0.9rem;
+    }
+}

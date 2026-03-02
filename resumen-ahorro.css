@@ -1,0 +1,738 @@
+/* ============================================
+   RESUMEN AHORRO - CSS OPTIMIZADO
+   Breakpoints: Desktop (>1024px), Tablet (768-1024px), Mobile (<768px)
+   ============================================ */
+
+:root {
+    --primary-dark: #1a365d;
+    --primary-medium: #2c5282;
+    --primary-light: #3182ce;
+    --accent-teal: #00838F;
+    --accent-teal-light: #00ACC1;
+    --success-dark: #166534;
+    --success-medium: #22c55e;
+    --success-light: #86efac;
+    --warning: #f59e0b;
+    --text-dark: #1e293b;
+    --text-medium: #475569;
+    --text-light: #94a3b8;
+    --bg-light: #f8fafc;
+    --border-light: #e2e8f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f0fdf4 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 32px 16px;
+    color: var(--text-dark);
+}
+
+/* ============================================
+   BOTÓN VOLVER
+   ============================================ */
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 20px;
+    color: var(--accent-teal);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+    background: var(--bg-light);
+    transform: translateX(-2px);
+}
+
+/* ============================================
+   PANEL PRINCIPAL
+   ============================================ */
+.resumen-panel {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    padding: 0;
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+}
+
+/* ============================================
+   CABECERA CON RESUMEN
+   ============================================ */
+.resumen-fondo {
+    background: linear-gradient(135deg, var(--accent-teal) 0%, var(--accent-teal-light) 100%);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+}
+
+.resumen-fondo::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    transform: translate(30%, -30%);
+}
+
+.resumen-logo {
+    position: absolute;
+    top: 24px;
+    right: 32px;
+    text-align: center;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo-img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2)) brightness(0) invert(1);
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    padding: 10px;
+}
+
+.logo-text {
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.resumen-contenedor h2 {
+    color: white;
+    font-size: 1.6rem;
+    margin-bottom: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================
+   CAJAS DE RESUMEN (3 columnas)
+   ============================================ */
+.cajas-resumen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    align-items: stretch;
+}
+
+.caja-resumen {
+    padding: 20px 16px;
+    border-radius: 12px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.caja-resumen:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.caja-resumen.anterior,
+.caja-resumen.actual {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+}
+
+.caja-resumen.ahorro {
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--success-dark);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.etiqueta-resumen {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.caja-resumen.ahorro .etiqueta-resumen {
+    color: var(--success-dark);
+}
+
+.monto-resumen {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 4px;
+}
+
+.monto-resumen span:first-child {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white;
+}
+
+.caja-resumen.ahorro .monto-resumen span:first-child {
+    color: var(--success-dark);
+}
+
+.monto-resumen .moneda {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.caja-resumen.ahorro .monto-resumen .moneda {
+    color: var(--success-dark);
+}
+
+.porcentaje-caja {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--success-dark);
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+/* ============================================
+   TARJETAS DE DESGLOSE (2 columnas)
+   ============================================ */
+.tarjetas-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 32px;
+    background: var(--bg-light);
+}
+
+.tarifa-card {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+    background: white;
+    border: 1px solid var(--border-light);
+    position: relative;
+}
+
+.tarifa-card.mejor {
+    border: 2px solid #34C759;
+}
+
+.badge-mejor {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    background: linear-gradient(135deg, #34C759 0%, #30B050 100%);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(52, 199, 89, 0.3);
+    z-index: 10;
+}
+
+.tarifa-header {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.anterior-header {
+    background: linear-gradient(135deg, #64748b 0%, #475569 100%) !important;
+}
+
+.anterior-header .tarifa-nombre {
+    color: white !important;
+}
+
+.anterior-header .tarifa-proveedor {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.tarifa-nombre {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #1D1D1F;
+}
+
+.tarifa-proveedor {
+    font-size: 0.85rem;
+    color: #6E6E73;
+    font-weight: 500;
+}
+
+/* ============================================
+   TABLA DE DESGLOSE
+   ============================================ */
+.desglose-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.desglose-tabla thead {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    color: var(--text-dark);
+}
+
+.desglose-tabla th {
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.desglose-tabla th:last-child {
+    text-align: right;
+}
+
+.desglose-tabla td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-light);
+    color: var(--text-dark);
+}
+
+.desglose-tabla td:last-child {
+    text-align: right;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.desglose-tabla td.formula {
+    color: var(--text-medium);
+    font-size: 0.78rem;
+    font-family: 'SF Mono', 'Consolas', monospace;
+}
+
+.desglose-tabla tr.subtotal {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    font-weight: 600;
+}
+
+.desglose-tabla tr.subtotal td {
+    border-top: 2px solid var(--border-light);
+    color: var(--text-dark);
+}
+
+.desglose-tabla tr.total-iva {
+    background: transparent;
+}
+
+.desglose-tabla tr.total-iva td {
+    color: var(--text-dark);
+}
+
+.desglose-tabla tr.total-final {
+    background: linear-gradient(135deg, var(--accent-teal) 0%, var(--accent-teal-light) 100%);
+    color: white;
+}
+
+.desglose-tabla tr.total-final td {
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    padding: 16px;
+    color: white;
+}
+
+.desglose-tabla tr.total-final-gris {
+    background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+    color: white;
+}
+
+.desglose-tabla tr.total-final-gris td {
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    padding: 16px;
+    color: white;
+}
+
+/* ============================================
+   CARD DE RESUMEN DE AHORRO
+   ============================================ */
+.ahorro-resumen-card {
+    margin: 0 32px 32px;
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #86efac;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.ahorro-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 24px;
+    background: linear-gradient(135deg, var(--success-dark) 0%, #15803d 100%);
+    color: white;
+}
+
+.ahorro-icono {
+    font-size: 1.4rem;
+}
+
+.ahorro-titulo {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.ahorro-detalles {
+    padding: 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.ahorro-linea {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px 16px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    color: var(--text-dark);
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid rgba(134, 239, 172, 0.3);
+}
+
+.ahorro-linea.destacado {
+    background: linear-gradient(135deg, rgba(22, 101, 52, 0.1) 0%, rgba(34, 197, 94, 0.15) 100%);
+    border: 1px solid #86efac;
+}
+
+.ahorro-valor {
+    font-weight: 700;
+    color: var(--success-dark);
+    font-size: 1.4rem;
+    margin-top: 10px;
+}
+
+.ahorro-valor.grande {
+    font-size: 2rem;
+    background: linear-gradient(135deg, var(--success-dark) 0%, #15803d 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ============================================
+   BOTONES DE ACCIONES
+   ============================================ */
+.acciones-resumen {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 24px 32px 32px;
+    background: var(--bg-light);
+}
+
+.btn-descargar-pdf,
+.btn-nuevo-ahorro,
+.btn-simulador-resumen,
+.btn-comparador-resumen {
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+}
+
+.btn-descargar-pdf {
+    background: linear-gradient(135deg, var(--success-dark) 0%, #15803d 100%);
+    color: white;
+    box-shadow: 0 2px 4px rgba(22, 101, 52, 0.2);
+}
+
+.btn-descargar-pdf:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(22, 101, 52, 0.3);
+}
+
+.btn-nuevo-ahorro {
+    background: linear-gradient(135deg, var(--accent-teal) 0%, var(--accent-teal-light) 100%);
+    color: white;
+    box-shadow: 0 2px 4px rgba(0, 131, 143, 0.2);
+}
+
+.btn-nuevo-ahorro:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 131, 143, 0.3);
+}
+
+.btn-simulador-resumen {
+    background: white;
+    color: var(--accent-teal);
+    border: 1px solid var(--border-light);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.btn-simulador-resumen:hover {
+    background: var(--bg-light);
+    border-color: var(--accent-teal);
+}
+
+.btn-comparador-resumen {
+    background: white;
+    color: var(--text-medium);
+    border: 1px solid var(--border-light);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.btn-comparador-resumen:hover {
+    background: var(--bg-light);
+    border-color: var(--text-medium);
+}
+
+/* ============================================
+   RESPONSIVE - TABLET (768px - 1024px)
+   ============================================ */
+@media (max-width: 1024px) {
+    .resumen-panel {
+        max-width: 100%;
+    }
+    
+    .tarjetas-container {
+        gap: 20px;
+        padding: 24px;
+    }
+    
+    .acciones-resumen {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE (<768px) incluye iPhone Pro Max
+   ============================================ */
+@media (max-width: 768px) {
+    body {
+        padding: 16px 12px;
+    }
+
+    .resumen-panel {
+        border-radius: 12px;
+    }
+
+    .resumen-fondo {
+        padding: 24px 20px;
+    }
+
+    .resumen-logo {
+        position: static;
+        text-align: center;
+        margin-bottom: 16px;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .logo-img {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+
+    .logo-text {
+        font-size: 0.65rem;
+        text-align: left;
+    }
+
+    .resumen-contenedor h2 {
+        font-size: 1.3rem;
+        margin-bottom: 16px;
+    }
+
+    .cajas-resumen {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .caja-resumen {
+        padding: 16px 12px;
+    }
+
+    .monto-resumen span:first-child {
+        font-size: 1.5rem;
+    }
+
+    .tarjetas-container {
+        grid-template-columns: 1fr;
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .tarifa-header {
+        padding: 16px 20px;
+    }
+
+    .tarifa-nombre {
+        font-size: 1rem;
+    }
+
+    .desglose-tabla th,
+    .desglose-tabla td {
+        padding: 10px 12px;
+    }
+
+    .desglose-tabla td.formula {
+        display: none;
+    }
+
+    .desglose-tabla th:nth-child(2) {
+        display: none;
+    }
+
+    .badge-mejor {
+        top: 12px;
+        right: 12px;
+        font-size: 0.7rem;
+        padding: 6px 12px;
+    }
+
+    .ahorro-resumen-card {
+        margin: 0 16px 16px;
+    }
+
+    .ahorro-header {
+        padding: 16px 20px;
+    }
+
+    .ahorro-detalles {
+        grid-template-columns: 1fr;
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .ahorro-linea {
+        padding: 16px 12px;
+    }
+
+    .ahorro-valor {
+        font-size: 1.2rem;
+    }
+
+    .ahorro-valor.grande {
+        font-size: 1.6rem;
+    }
+
+    .acciones-resumen {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 16px;
+    }
+
+    .btn-descargar-pdf,
+    .btn-nuevo-ahorro,
+    .btn-simulador-resumen,
+    .btn-comparador-resumen {
+        padding: 12px 16px;
+        font-size: 0.8rem;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE PEQUEÑO (<430px)
+   ============================================ */
+@media (max-width: 430px) {
+    body {
+        padding: 12px 8px;
+    }
+
+    .resumen-fondo {
+        padding: 20px 16px;
+    }
+
+    .resumen-contenedor h2 {
+        font-size: 1.2rem;
+    }
+
+    .monto-resumen span:first-child {
+        font-size: 1.3rem;
+    }
+
+    .porcentaje-caja {
+        font-size: 0.95rem;
+        padding: 3px 10px;
+    }
+
+    .tarjetas-container {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .tarifa-header {
+        padding: 14px 16px;
+    }
+
+    .desglose-tabla th,
+    .desglose-tabla td {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+    }
+
+    .desglose-tabla tr.total-final td,
+    .desglose-tabla tr.total-final-gris td {
+        padding: 12px 10px;
+        font-size: 0.9rem;
+    }
+
+    .ahorro-resumen-card {
+        margin: 0 12px 12px;
+    }
+
+    .acciones-resumen {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+}

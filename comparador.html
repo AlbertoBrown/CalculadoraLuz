@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparador - Tarifa de Luz</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="comparador.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="index.html" class="back-btn">← Volver</a>
+            <h1>⚡ Comparador de Tarifas</h1>
+            <p>Compara todas las opciones disponibles</p>
+        </div>
+
+        <div class="simulador-panel">
+            <div class="form-section">
+                <h2>Ingresa tus datos de consumo</h2>
+
+                <form id="comparadorForm">
+                    <fieldset class="form-fieldset">
+                        <legend>Potencia Contratada</legend>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="potenciaP1">Potencia P1 (kW) *</label>
+                                <input 
+                                    type="number" 
+                                    id="potenciaP1" 
+                                    name="potenciaP1"
+                                    placeholder="Ej: 3.45"
+                                    min="0"
+                                    step="0.01"
+                                    value="3.45"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="potenciaP2">Potencia P2 (kW) *</label>
+                                <input 
+                                    type="number" 
+                                    id="potenciaP2" 
+                                    name="potenciaP2"
+                                    placeholder="Ej: 0.7"
+                                    min="0"
+                                    step="0.01"
+                                    value="0.7"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="diasFacturacion">Días de facturación *</label>
+                                <input 
+                                    type="number" 
+                                    id="diasFacturacion" 
+                                    name="diasFacturacion"
+                                    placeholder="Ej: 31"
+                                    min="1"
+                                    max="31"
+                                    value="31"
+                                    required
+                                >
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="form-fieldset">
+                        <legend>Consumo de Energía</legend>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="consumoP1">Consumo P1 (kWh) *</label>
+                                <input 
+                                    type="number" 
+                                    id="consumoP1" 
+                                    name="consumoP1"
+                                    placeholder="Ej: 623"
+                                    min="0"
+                                    step="1"
+                                    value="623"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="consumoP2">Consumo P2 (kWh) *</label>
+                                <input 
+                                    type="number" 
+                                    id="consumoP2" 
+                                    name="consumoP2"
+                                    placeholder="Ej: 400"
+                                    min="0"
+                                    step="1"
+                                    value="400"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="consumoP3">Consumo P3 (kWh) *</label>
+                                <input 
+                                    type="number" 
+                                    id="consumoP3" 
+                                    name="consumoP3"
+                                    placeholder="Ej: 200"
+                                    min="0"
+                                    step="1"
+                                    value="200"
+                                    required
+                                >
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="form-fieldset">
+                        <legend>Servicios Adicionales</legend>
+
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input 
+                                    type="checkbox" 
+                                    id="alquilerEquipos" 
+                                    name="alquilerEquipos"
+                                    value="true"
+                                >
+                                ¿Alquiler de equipos de medida?
+                            </label>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="precioAlquiler">Precio alquiler (€) *</label>
+                                <input 
+                                    type="number" 
+                                    id="precioAlquiler" 
+                                    name="precioAlquiler"
+                                    placeholder="Ej: 0.62"
+                                    min="0"
+                                    step="0.01"
+                                    value="0.62"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input 
+                                    type="checkbox" 
+                                    id="bonoSocial" 
+                                    name="bonoSocial"
+                                    value="true"
+                                >
+                                ¿Aplicar bono social?
+                            </label>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="montoBonoSocial">Monto bono social (€) *</label>
+                                <input 
+                                    type="number" 
+                                    id="montoBonoSocial" 
+                                    name="montoBonoSocial"
+                                    placeholder="Ej: 0.38"
+                                    min="0"
+                                    step="0.01"
+                                    value="0.38"
+                                    required
+                                >
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <button type="submit" class="btn-calcular">Comparar Tarifas</button>
+                </form>
+            </div>
+
+            <div id="resultadosSection" class="resultados-section" style="display: none;">
+                <h2>Tarifas Disponibles Ordenadas por Precio</h2>
+                <p class="resultados-subtitle">Basado en tu consumo de <span id="consumoMostrado">0</span> kWh/mes</p>
+
+                <div id="tarifasContainer" class="tarifas-grid">
+                    <!-- Las tarifas se generarán con JavaScript -->
+                </div>
+
+                <div class="resultado-acciones">
+                    <button class="btn-nuevo-filtro" onclick="location.reload()">Cambiar Filtros</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="comparador.js"></script>
+</body>
+</html>

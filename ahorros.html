@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculador de Ahorros - Tarifa de Luz</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="ahorros.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="index.html" class="back-btn">← Volver</a>
+            <h1>💰 Calculador de Ahorros</h1>
+            <p>Compara tu factura anterior con la actual</p>
+        </div>
+
+        <div class="ahorros-panel">
+            <div class="formulario-section">
+                <h2>Ingresa tus facturas</h2>
+
+                <form id="ahorrosForm">
+                    <div class="comparativa-inputs">
+                        <div class="input-bloque anterior">
+                            <h3>Factura Anterior</h3>
+                            <p class="subtitulo">Tu tarifa actual (con tu proveedor)</p>
+                            
+                            <div class="form-group">
+                                <label for="facturaAnterior">Importe (€) *</label>
+                                <div class="input-wrapper-grande">
+                                    <input 
+                                        type="number" 
+                                        id="facturaAnterior" 
+                                        name="facturaAnterior"
+                                        placeholder="0.00"
+                                        min="0"
+                                        step="0.01"
+                                        required
+                                    >
+                                    <span class="currency-grande">€</span>
+                                </div>
+                                <small>Ingresa el total de tu última factura</small>
+                            </div>
+                        </div>
+
+                        <div class="flecha-separadora">→</div>
+
+                        <div class="input-bloque actual">
+                            <h3>Factura Actual</h3>
+                            <p class="subtitulo">Tu tarifa nueva (con la alternativa)</p>
+                            
+                            <div class="form-group">
+                                <label for="facturaActual">Importe (€) *</label>
+                                <div class="input-wrapper-grande">
+                                    <input 
+                                        type="number" 
+                                        id="facturaActual" 
+                                        name="facturaActual"
+                                        placeholder="0.00"
+                                        min="0"
+                                        step="0.01"
+                                        required
+                                    >
+                                    <span class="currency-grande">€</span>
+                                </div>
+                                <small>O usa el resultado del simulador</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <span class="icono-info">ℹ️</span>
+                        <p>Puedes obtener el importe actual del <strong>Simulador de Factura</strong> simulando con tu nueva tarifa</p>
+                    </div>
+
+                    <button type="submit" class="btn-calcular">Calcular Ahorro Total</button>
+                </form>
+            </div>
+
+            <div id="resultadoAhorroSection" class="resultado-ahorro-section" style="display: none;">
+                <div class="resultado-fondo">
+
+
+                    <div class="resultado-contenedor">
+                        <div class="caja-factura-anterior">
+                            <div class="cantidad-factura anterior">
+                                <span id="resultFacturaAnterior" class="monto-resultado">0.00</span>
+                                <span class="moneda-resultado">€</span>
+                            </div>
+                            <p class="label-factura">Factura Antigua Comercializadora</p>
+                        </div>
+
+                        <div class="cajas-fila">
+                            <div class="caja-factura-actual">
+                                <div class="cantidad-factura actual">
+                                    <span id="resultFacturaActual" class="monto-resultado">0.00</span>
+                                    <span class="moneda-resultado">€</span>
+                                </div>
+                                <p class="label-factura">Total Factura Actual</p>
+                            </div>
+
+                            <div class="caja-ahorro-resultado">
+                                <div class="ahorro-contenedor">
+                                    <div class="cantidad-ahorro">
+                                        <span id="resultAhorroTotal" class="monto-ahorro">0.00</span>
+                                        <span class="moneda-ahorro">€</span>
+                                    </div>
+                                    <div class="porcentaje-ahorro-resultado">
+                                        <span id="resultPorcentajeAhorro">0</span>%
+                                    </div>
+                                </div>
+                                <p class="label-ahorro">Ahorro Factura</p>
+                            </div>
+                        </div>
+
+                        <div class="mensaje-agradecimiento">
+                            ¡GRACIAS POR CONFIAR EN ESTUDIAMOS TU FACTURA!
+                        </div>
+
+                        <div class="botones-resultado">
+                            <a href="#" id="btnVerDesglose" class="btn-ver-desglose">Ver Desglose Detallado</a>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="ahorros.js"></script>
+</body>
+</html>

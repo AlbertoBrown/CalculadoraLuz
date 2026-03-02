@@ -1,0 +1,600 @@
+/* ============================================
+   AHORROS - CSS OPTIMIZADO
+   Breakpoints: Desktop (>1024px), Tablet (768-1024px), Mobile (<768px)
+   ============================================ */
+
+/* ============================================
+   BOTÓN VOLVER
+   ============================================ */
+.back-btn {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: #007AFF;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: opacity 0.3s ease;
+}
+
+.back-btn:hover {
+    opacity: 0.6;
+}
+
+/* ============================================
+   PANEL PRINCIPAL
+   ============================================ */
+.ahorros-panel {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 24px;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   FORMULARIO
+   ============================================ */
+.formulario-section h2 {
+    font-size: 1.5rem;
+    color: #1D1D1F;
+    margin-bottom: 20px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+}
+
+.comparativa-inputs {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 24px;
+}
+
+.input-bloque {
+    border: 1px solid #E5E5EA;
+    border-radius: 12px;
+    padding: 16px;
+    transition: all 0.2s ease;
+    background: #F5F5F7;
+}
+
+.input-bloque h3 {
+    font-size: 1rem;
+    color: #1D1D1F;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.input-bloque.anterior {
+    background: #F5F5F7;
+    border-color: #E5E5EA;
+}
+
+.input-bloque.anterior:hover {
+    border-color: #007AFF;
+    background: white;
+}
+
+.input-bloque.actual {
+    background: #F5F5F7;
+    border-color: #E5E5EA;
+}
+
+.input-bloque.actual:hover {
+    border-color: #34C759;
+    background: white;
+}
+
+.subtitulo {
+    color: #6E6E73;
+    font-size: 0.8rem;
+    margin-bottom: 12px;
+}
+
+.form-group {
+    margin-bottom: 0;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    color: #6E6E73;
+    font-weight: 500;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.input-wrapper-grande {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.input-wrapper-grande input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #E5E5EA;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 500;
+    background: white;
+    color: #1D1D1F;
+    transition: all 0.2s ease;
+}
+
+.input-wrapper-grande input:focus {
+    outline: none;
+    border-color: #007AFF;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+}
+
+.currency-grande {
+    position: absolute;
+    right: 12px;
+    font-size: 1rem;
+    color: #6E6E73;
+    font-weight: 500;
+    pointer-events: none;
+}
+
+.form-group small {
+    display: block;
+    color: #6E6E73;
+    font-size: 0.75rem;
+}
+
+.flecha-separadora {
+    font-size: 1.5rem;
+    color: #6E6E73;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-box {
+    background: transparent;
+    padding: 12px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.icono-info {
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.info-box p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.btn-calcular {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-light));
+    color: var(--primary-dark);
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 24px;
+    box-shadow: 0 10px 30px rgba(74, 158, 255, 0.3);
+}
+
+.btn-calcular:hover {
+    background: linear-gradient(135deg, var(--accent-light), var(--accent-blue));
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(74, 158, 255, 0.4);
+}
+
+.btn-calcular:active {
+    opacity: 0.8;
+}
+
+/* ============================================
+   RESULTADO AHORRO
+   ============================================ */
+.resultado-ahorro-section {
+    margin-top: 32px;
+}
+
+.resultado-fondo {
+    background: linear-gradient(135deg, #0d47a1 0%, #1565c0 50%, #0d47a1 100%);
+    border-radius: 20px;
+    padding: 40px 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(13, 71, 161, 0.25);
+}
+
+.resultado-logo {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    text-align: center;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo-img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    padding: 10px;
+}
+
+.logo-text {
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: rgba(255, 255, 255, 0.95);
+    font-style: italic;
+}
+
+.caja-factura-anterior {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.cantidad-factura {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.cantidad-factura.anterior {
+    color: #1D1D1F;
+}
+
+.cantidad-factura.actual {
+    color: white;
+}
+
+.monto-resultado {
+    font-size: 2.4rem;
+    font-weight: 700;
+}
+
+.moneda-resultado {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.cantidad-factura.anterior .moneda-resultado {
+    color: #000000;
+}
+
+.cantidad-factura.actual .moneda-resultado {
+    color: #ffffff;
+}
+
+.label-factura {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #1D1D1F;
+    margin: 0;
+}
+
+.caja-factura-actual .label-factura {
+    color: white;
+}
+
+.cajas-fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.caja-factura-actual {
+    background: linear-gradient(135deg, #1e88e5 0%, #1565c0 100%);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(30, 136, 229, 0.3);
+}
+
+.caja-ahorro-resultado {
+    background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+.ahorro-contenedor {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.cantidad-ahorro {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.monto-ahorro {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: white;
+}
+
+.moneda-ahorro {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 600;
+}
+
+.porcentaje-ahorro-resultado {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: white;
+}
+
+.label-ahorro {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.95);
+    margin: 0;
+}
+
+.mensaje-agradecimiento {
+    background: rgba(13, 25, 51, 0.85);
+    color: white;
+    padding: 16px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.3px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.botones-resultado {
+    text-align: center;
+}
+
+.btn-ver-desglose {
+    display: inline-block;
+    background: #007AFF;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+}
+
+.btn-ver-desglose:hover {
+    background: #0051D5;
+}
+
+/* ============================================
+   ACCIONES
+   ============================================ */
+.resultado-acciones {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 24px;
+    border-top: 1px solid #E5E5EA;
+    padding-top: 24px;
+}
+
+.btn-nuevo-calculo,
+.btn-simulador {
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+}
+
+.btn-nuevo-calculo {
+    background: #007AFF;
+    color: white;
+}
+
+.btn-nuevo-calculo:hover {
+    background: #0051D5;
+}
+
+.btn-simulador {
+    background: #F5F5F7;
+    color: #007AFF;
+    border: 1px solid #E5E5EA;
+}
+
+.btn-simulador:hover {
+    background: #EBEBF0;
+}
+
+/* ============================================
+   RESPONSIVE - DESKTOP (>768px)
+   ============================================ */
+@media (min-width: 768px) {
+    .ahorros-panel {
+        max-width: 1200px;
+        padding: 40px;
+    }
+
+    .formulario-section h2 {
+        font-size: 2rem;
+        margin-bottom: 32px;
+    }
+
+    .comparativa-inputs {
+        grid-template-columns: 1fr auto 1fr;
+        gap: 32px;
+        align-items: center;
+    }
+
+    .input-bloque {
+        padding: 28px;
+        border-radius: 16px;
+    }
+
+    .input-bloque h3 {
+        font-size: 1.2rem;
+        margin-bottom: 8px;
+    }
+
+    .flecha-separadora {
+        font-size: 2rem;
+        margin-top: 28px;
+    }
+
+    .btn-calcular {
+        padding: 16px 32px;
+        font-size: 1.05rem;
+        margin-top: 32px;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE (<768px)
+   ============================================ */
+@media (max-width: 768px) {
+    .ahorros-panel {
+        padding: 20px;
+    }
+
+    .formulario-section h2 {
+        font-size: 1.3rem;
+    }
+
+    .comparativa-inputs {
+        grid-template-columns: 1fr;
+    }
+
+    .flecha-separadora {
+        display: none;
+    }
+
+    .resultado-fondo {
+        padding: 20px;
+    }
+
+    .resultado-logo {
+        position: static;
+        text-align: center;
+        margin-bottom: 16px;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .logo-img {
+        width: 70px;
+        height: 70px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+
+    .logo-text {
+        font-size: 0.65rem;
+        text-align: center;
+    }
+
+    .caja-factura-anterior {
+        max-width: 100%;
+    }
+
+    .cajas-fila {
+        grid-template-columns: 1fr;
+    }
+
+    .monto-resultado {
+        font-size: 1.8rem;
+    }
+
+    .monto-ahorro {
+        font-size: 1.8rem;
+    }
+
+    .porcentaje-ahorro-resultado {
+        font-size: 1.2rem;
+    }
+
+    .resultado-acciones {
+        gap: 10px;
+    }
+
+    .btn-nuevo-calculo,
+    .btn-simulador {
+        min-width: auto;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE PEQUEÑO (<430px)
+   ============================================ */
+@media (max-width: 430px) {
+    .ahorros-panel {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .formulario-section h2 {
+        font-size: 1.2rem;
+    }
+
+    .input-bloque {
+        padding: 14px;
+    }
+
+    .input-bloque h3 {
+        font-size: 0.95rem;
+    }
+
+    .resultado-fondo {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .monto-resultado {
+        font-size: 1.6rem;
+    }
+
+    .monto-ahorro {
+        font-size: 1.6rem;
+    }
+
+    .mensaje-agradecimiento {
+        font-size: 0.8rem;
+        padding: 12px;
+    }
+
+    .btn-ver-desglose {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}

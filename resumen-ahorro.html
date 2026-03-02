@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desglose de Ahorro - Tarifa de Luz</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="resumen-ahorro.css">
+    <link rel="stylesheet" href="comparador.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="index.html" class="back-btn">← Volver</a>
+            <h1>📊 Desglose de tu Ahorro</h1>
+            <p>Análisis detallado de tu facturación</p>
+        </div>
+
+        <div class="resumen-panel">
+            <!-- RESUMEN PRINCIPAL -->
+
+                <div class="resumen-contenedor">
+                    <h2>Tu Ahorro Total</h2>
+
+                    <div class="cajas-resumen">
+                        <div class="caja-resumen anterior">
+                            <span class="etiqueta-resumen">Factura Anterior</span>
+                            <div class="monto-resumen">
+                                <span id="resFacturaAnterior">0.00</span>
+                                <span class="moneda">€</span>
+                            </div>
+                        </div>
+
+                        <div class="caja-resumen actual">
+                            <span class="etiqueta-resumen">Factura Actual</span>
+                            <div class="monto-resumen">
+                                <span id="resFacturaActual">0.00</span>
+                                <span class="moneda">€</span>
+                            </div>
+                        </div>
+
+                        <div class="caja-resumen ahorro">
+                            <span class="etiqueta-resumen">Ahorro</span>
+                            <div class="monto-resumen">
+                                <span id="resAhorroTotal">0.00</span>
+                                <span class="moneda">€</span>
+                            </div>
+                            <p class="porcentaje-caja">
+                                <span id="resPorcentajeAhorro">0</span>%
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETAS DE DESGLOSE LADO A LADO -->
+            <div class="tarjetas-container">
+                <!-- DESGLOSE FACTURA ANTERIOR -->
+                <div class="tarifa-card" id="desgloseAnterior">
+                    <div class="tarifa-header anterior-header">
+                        <div class="tarifa-nombre">📋 Factura Anterior</div>
+                        <div class="tarifa-proveedor">Desglose detallado</div>
+                    </div>
+
+                    <table class="desglose-tabla">
+                        <thead>
+                            <tr>
+                                <th>Concepto</th>
+                                <th>Cálculo</th>
+                                <th>Importe</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Potencia Punta</td>
+                                <td class="formula" id="antFormulaPotP1">0 kW × 0 días × 0 €/kW/día</td>
+                                <td id="antImportePotP1">0.00 €</td>
+                            </tr>
+                            <tr>
+                                <td>Potencia Valle</td>
+                                <td class="formula" id="antFormulaPotP2">0 kW × 0 días × 0 €/kW/día</td>
+                                <td id="antImportePotP2">0.00 €</td>
+                            </tr>
+                            <tr>
+                                <td>Consumo</td>
+                                <td class="formula" id="antFormulaEnergia">0 kWh × 0 €/kWh</td>
+                                <td id="antImporteEnergia">0.00 €</td>
+                            </tr>
+                            <tr id="antFilaBono">
+                                <td>Financiación bono social</td>
+                                <td class="formula"></td>
+                                <td id="antImporteBono">0.00 €</td>
+                            </tr>
+                            <tr id="antFilaAlquiler">
+                                <td>Alquiler de contador</td>
+                                <td class="formula"></td>
+                                <td id="antImporteAlquiler">0.00 €</td>
+                            </tr>
+                            <tr class="subtotal">
+                                <td>Subtotal</td>
+                                <td></td>
+                                <td id="antSubtotalBase">0.00 €</td>
+                            </tr>
+                            <tr>
+                                <td>Impuesto electricidad</td>
+                                <td class="formula" id="antFormulaImpElectrico">0.00 € × 5.1127%</td>
+                                <td id="antImporteImpElectrico">0.00 €</td>
+                            </tr>
+                            <tr class="total-iva">
+                                <td>I.V.A. (21%)</td>
+                                <td class="formula" id="antFormulaIVA">21% s/0.00 €</td>
+                                <td id="antImporteIVA">0.00 €</td>
+                            </tr>
+                            <tr class="total-final-gris">
+                                <td>Total</td>
+                                <td></td>
+                                <td id="antTotalFactura">0.00 €</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- TARJETA FACTURA NUEVA -->
+                <div class="tarifa-card mejor" id="facturaActualCard">
+                    <div class="badge-mejor">MEJOR PRECIO</div>
+                    <div class="tarifa-header">
+                        <div class="tarifa-nombre">⚡ Nueva Tarifa</div>
+                        <div class="tarifa-proveedor">Importe introducido</div>
+                    </div>
+
+                    <table class="desglose-tabla">
+                        <thead>
+                            <tr>
+                                <th>Concepto</th>
+                                <th>Cálculo</th>
+                                <th>Importe</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="2">Total factura nueva introducida</td>
+                                <td id="nuevoImporteTotal">0.00 €</td>
+                            </tr>
+                            <tr class="total-final">
+                                <td>Total</td>
+                                <td></td>
+                                <td id="nuevoTotalFactura">0.00 €</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- RESUMEN DE AHORRO -->
+            <div class="ahorro-resumen-card">
+                <div class="ahorro-header">
+                    <span class="ahorro-icono">💰</span>
+                    <span class="ahorro-titulo">Resumen de Ahorro</span>
+                </div>
+                <div class="ahorro-detalles">
+                    <div class="ahorro-linea">
+                        <span>Ahorro Mensual</span>
+                        <span class="ahorro-valor" id="ahorroMensual">0.00€</span>
+                    </div>
+                    <div class="ahorro-linea">
+                        <span>Porcentaje de Ahorro</span>
+                        <span class="ahorro-valor" id="ahorroPorcentaje">0%</span>
+                    </div>
+                    <div class="ahorro-linea destacado">
+                        <span>Ahorro Anual Estimado</span>
+                        <span class="ahorro-valor grande" id="ahorroAnual">0.00€</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="acciones-resumen">
+                <button class="btn-descargar-pdf" onclick="descargarPDF()">📥 Descargar PDF</button>
+                <button class="btn-nuevo-ahorro" onclick="location.href='ahorros.html'">Nuevo Cálculo</button>
+                <a href="simulador.html" class="btn-simulador-resumen">Ir al Simulador</a>
+                <a href="comparador.html" class="btn-comparador-resumen">Ir al Comparador</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="resumen-ahorro.js"></script>
+</body>
+</html>
